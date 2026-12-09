@@ -825,15 +825,15 @@ transform:rotate(-45deg)}
   body > main { min-height: calc(100vh - 72px); min-height: calc(100svh - 72px); }
 }
 
-/* Keep the mobile portrait with the identity, above the full-width biography. */
+/* Center the profile on mobile, then give the biography its own reading area. */
 @media (max-width: 600px) {
-  .hero { grid-template-columns: minmax(0, 1fr) clamp(88px, 28vw, 132px); grid-template-areas: 'identity portrait' 'bio bio'; gap: 24px 16px; padding: 30px 0 36px; align-items: center; }
+  .hero { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'portrait' 'identity' 'bio'; gap: 0; padding: 30px 0 36px; align-items: start; }
   .hero-copy { display: contents; }
-  .hero-identity { grid-area: identity; min-width: 0; }
-  .hero h1 { font-size: clamp(1.65rem, 7vw, 2.2rem); margin-bottom: 8px; }
-  .hero .role { font-size: .9rem; line-height: 1.45; margin: 0; }
-  .hero .portrait { grid-area: portrait; width: 100%; margin: 0; max-width: none; }
-  .hero .portrait img { aspect-ratio: 1 / 1.1; }
-  .hero-bio { grid-area: bio; }
+  .hero .portrait { grid-area: portrait; width: clamp(144px, 45vw, 184px); max-width: none; margin: 0 auto 20px; }
+  .hero .portrait img { aspect-ratio: auto; border-radius: 6px; }
+  .hero-identity { grid-area: identity; text-align: center; }
+  .hero h1 { font-size: clamp(2rem, 8vw, 2.5rem); margin-bottom: 8px; }
+  .hero .role { font-size: .95rem; line-height: 1.5; margin: 0; }
+  .hero-bio { grid-area: bio; margin-top: 26px; padding-top: 24px; border-top: 1px solid var(--line, #e7e9ec); }
   .hero .profile-links { gap: 8px 20px; margin-top: 20px; }
 }

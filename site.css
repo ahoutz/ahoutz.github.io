@@ -824,3 +824,16 @@ transform:rotate(-45deg)}
 @media (max-width: 600px) {
   body > main { min-height: calc(100vh - 72px); min-height: calc(100svh - 72px); }
 }
+
+/* Keep the mobile portrait with the identity, above the full-width biography. */
+@media (max-width: 600px) {
+  .hero { grid-template-columns: minmax(0, 1fr) clamp(88px, 28vw, 132px); grid-template-areas: 'identity portrait' 'bio bio'; gap: 24px 16px; padding: 30px 0 36px; align-items: center; }
+  .hero-copy { display: contents; }
+  .hero-identity { grid-area: identity; min-width: 0; }
+  .hero h1 { font-size: clamp(1.65rem, 7vw, 2.2rem); margin-bottom: 8px; }
+  .hero .role { font-size: .9rem; line-height: 1.45; margin: 0; }
+  .hero .portrait { grid-area: portrait; width: 100%; margin: 0; max-width: none; }
+  .hero .portrait img { aspect-ratio: 1 / 1.1; }
+  .hero-bio { grid-area: bio; }
+  .hero .profile-links { gap: 8px 20px; margin-top: 20px; }
+}

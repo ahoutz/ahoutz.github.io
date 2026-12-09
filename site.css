@@ -716,7 +716,7 @@ font-weight:650;
 color:#505860}
 .course-resources .course-heading .resource-count{color:#606873}
 .footer .footer-name{font-family:var(--sans);
-font-size:1.3rem;
+font-size:1rem;
 font-weight:600;
 line-height:1.4;
 color:var(--ink);
@@ -795,21 +795,21 @@ transform:rotate(-45deg)}
 @media(prefers-reduced-motion:reduce){.menu-icon>span{transition:none}
 }
 
-/* Give large desktop screens a full-width layout with comfortable gutters. */
+/* Keep desktop layouts spacious without stretching across the entire screen. */
 @media (min-width: 1100px) {
   body { min-height: 100svh; display: flex; flex-direction: column; }
   body > header, body > footer { flex-shrink: 0; }
   body > main { flex: 1; width: 100%; min-width: 0; }
-  .wrap { width: calc(100% - 96px); max-width: none; }
+  .wrap { width: calc(100% - 96px); max-width: 1180px; }
   .teaching-page, .course-resources, .research-main { max-width: none; }
   .hero {
-    grid-template-columns: minmax(0, 1fr) clamp(300px, 30vw, 480px);
-    column-gap: clamp(64px, 8vw, 160px);
+    grid-template-columns: minmax(0, 1fr) clamp(280px, 26vw, 340px);
+    column-gap: clamp(48px, 5vw, 72px);
   }
   .hero .intro { max-width: 64ch; }
   .research-layout {
     grid-template-columns: minmax(0, 1fr) 240px;
-    column-gap: clamp(48px, 6vw, 120px);
+    column-gap: clamp(40px, 5vw, 64px);
   }
   .research-intro { max-width: 840px; }
   .research-layout .paper-title { max-width: 62ch; }

@@ -819,3 +819,8 @@ transform:rotate(-45deg)}
   .research-layout .detail-panel, .resource p { max-width: 68ch; }
   .footer { margin-top: 14px; }
 }
+
+/* On mobile, keep the footer below the initial viewport on short pages. */
+@media (max-width: 600px) {
+  body > main { min-height: calc(100vh - 72px); min-height: calc(100svh - 72px); }
+}

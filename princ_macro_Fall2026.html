@@ -19,27 +19,31 @@
 <script src="site.js?v=20261209" defer>
 </script>
 <style>
-.grade-calculator{margin:28px 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.course-page .course-resources{padding-bottom:0}
+.grade-calculator{margin:28px 0 14px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .grade-calculator>summary{padding:16px 0;color:var(--ink);font-size:1.15rem;font-weight:600;cursor:pointer}
 .grade-calculator>summary::marker{color:var(--link-orange)}
-.grade-content{padding:6px 0 24px;max-width:760px}
-.grade-content fieldset{min-width:0;margin:0 0 24px;padding:12px 0 0;border:0;border-top:1px solid var(--line)}
+.grade-content{padding:0 0 20px;max-width:800px}
+.grade-content fieldset{min-width:0;margin:0 0 20px;padding:10px 0 0;border:0;border-top:1px solid var(--line)}
 .grade-content legend{font-weight:600;padding-right:12px}
-.grade-content small,.grade-help{color:var(--muted);font-size:.86rem;font-weight:400}
-.grade-help{margin:8px 0 16px}
-.grade-homework,.grade-assessments{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 20px}
+.grade-content small,.grade-help{color:var(--muted);font-size:.83rem;font-weight:400}
+.grade-help{margin:4px 0 12px}
+.grade-homework,.grade-assessments,.grade-extras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 18px}
 .grade-assessments{grid-template-columns:repeat(2,minmax(0,1fr))}
-.grade-field{display:flex;flex-direction:column;gap:5px;min-width:0;font-size:.93rem}
-.grade-input{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:.85rem}
-.grade-input input{width:100%;min-width:0;min-height:44px;border:1px solid #c5c9cc;border-radius:5px;background:white;color:var(--ink);padding:8px 10px;font-size:1rem}
+.grade-field{display:flex;flex-direction:column;gap:4px;min-width:0;font-size:.9rem}
+.grade-input{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:.85rem}
+.grade-input input{width:100%;min-width:0;min-height:40px;border:1px solid #c5c9cc;border-radius:5px;background:white;color:var(--ink);padding:6px 9px;font-size:1rem}
+.grade-denom{white-space:nowrap;min-width:35px}
 .grade-input input:disabled{opacity:.5}
-.grade-exceptions{margin-top:12px;font-size:.9rem}
-.grade-exceptions label{display:block;margin-top:8px}
-.grade-result{background:#F0EEE8;border-left:3px solid var(--link-orange);padding:16px 20px;margin:8px 0 16px}
-.grade-result strong{display:block;font-size:1.7rem;line-height:1.4;font-variant-numeric:tabular-nums}
-.grade-result p{font-size:.86rem;margin:4px 0 0;color:var(--muted)}
-.grade-reset{border:0;background:transparent;color:var(--link-orange);padding:8px 0;text-decoration:underline;font-size:.9rem}
-@media(max-width:600px){.grade-homework{grid-template-columns:repeat(2,minmax(0,1fr))}.grade-assessments{grid-template-columns:1fr}}
+.grade-exceptions{margin-top:12px;font-size:.85rem;color:var(--muted)}
+.grade-exceptions label{display:block;margin-top:6px}
+.grade-result{background:#F0EEE8;border-left:3px solid var(--link-orange);padding:12px 16px;margin:4px 0 8px}
+.grade-result strong{display:block;font-size:1.65rem;line-height:1.4;font-variant-numeric:tabular-nums}
+.grade-result p{font-size:.84rem;margin:4px 0 0;color:var(--muted)}
+.grade-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.grade-bottom .grade-help{margin:0}
+.grade-reset{border:0;background:transparent;color:var(--link-orange);padding:8px 0;text-decoration:underline;font-size:.85rem;white-space:nowrap}
+@media(max-width:600px){.grade-homework{grid-template-columns:repeat(2,minmax(0,1fr))}.grade-extras{grid-template-columns:1fr}.grade-assessments{grid-template-columns:1fr}.grade-calculator{margin-bottom:14px}}
 </style>
 </head>
 <body>
@@ -197,28 +201,32 @@
 <details class="grade-calculator" id="macro-grade-calculator">
 <summary>Grade Calculator</summary>
 <div class="grade-content">
-<p>Enter your graded scores as percentages (e.g., 85). Leave ungraded work blank; enter 0 for an earned zero. Your grade updates as you type.</p>
-<fieldset><legend>Homework <small>(10% total)</small></legend><p class="grade-help">Homework 10 is practice only and does not count toward your grade. Homework 1–9 are weighted equally.</p>
-<div class="grade-homework"><label class="grade-field" for="grade-hw-1"><span>Homework 1</span><span class="grade-input"><input id="grade-hw-1" type="number" min="0" step="any" inputmode="decimal" placeholder="—" autocomplete="off" data-grade-score><span aria-hidden="true">%</span></span></label>
-<label class="grade-field" for="grade-hw-2"><span>Homework 2</span><span class="grade-input"><input id="grade-hw-2" type="number" min="0" step="any" inputmode="decimal" placeholder="—" autocomplete="off" data-grade-score><span aria-hidden="true">%</span></span></label>
-<label class="grade-field" for="grade-hw-3"><span>Homework 3</span><span class="grade-input"><input id="grade-hw-3" type="number" min="0" step="any" inputmode="decimal" placeholder="—" autocomplete="off" data-grade-score><span aria-hidden="true">%</span></span></label>
-<label class="grade-field" for="grade-hw-4"><span>Homework 4</span><span class="grade-input"><input id="grade-hw-4" type="number" min="0" step="any" inputmode="decimal" placeholder="—" autocomplete="off" data-grade-score><span aria-hidden="true">%</span></span></label>
-<label class="grade-field" for="grade-hw-5"><span>Homework 5</span><span class="grade-input"><input id="grade-hw-5" type="number" min="0" step="any" inputmode="decimal" placeholder="—" autocomplete="off" data-grade-score><span aria-hidden="true">%</span></span></label>
-<label class="grade-field" for="grade-hw-6"><span>Homework 6</span><span class="grade-input"><input id="grade-hw-6" type="number" min="0" step="any" inputmode="decimal" placeholder="—" autocomplete="off" data-grade-score><span aria-hidden="true">%</span></span></label>
-<label class="grade-field" for="grade-hw-7"><span>Homework 7</span><span class="grade-input"><input id="grade-hw-7" type="number" min="0" step="any" inputmode="decimal" placeholder="—" autocomplete="off" data-grade-score><span aria-hidden="true">%</span></span></label>
-<label class="grade-field" for="grade-hw-8"><span>Homework 8</span><span class="grade-input"><input id="grade-hw-8" type="number" min="0" step="any" inputmode="decimal" placeholder="—" autocomplete="off" data-grade-score><span aria-hidden="true">%</span></span></label>
-<label class="grade-field" for="grade-hw-9"><span>Homework 9</span><span class="grade-input"><input id="grade-hw-9" type="number" min="0" step="any" inputmode="decimal" placeholder="—" autocomplete="off" data-grade-score><span aria-hidden="true">%</span></span></label></div></fieldset>
-<fieldset><legend>Other assessments</legend><div class="grade-assessments">
-<label class="grade-field" for="grade-prof"><span>Professionalism <small>(10%)</small></span><span class="grade-input"><input id="grade-prof" type="number" min="0" step="any" inputmode="decimal" placeholder="—" autocomplete="off" data-grade-score><span aria-hidden="true">%</span></span></label>
-<label class="grade-field" for="grade-midterm-one"><span>Midterm Exam 1 <small>(20%)</small></span><span class="grade-input"><input id="grade-midterm-one" type="number" min="0" step="any" inputmode="decimal" placeholder="—" autocomplete="off" data-grade-score><span aria-hidden="true">%</span></span></label>
-<label class="grade-field" for="grade-midterm-two"><span>Midterm Exam 2 <small>(25%)</small></span><span class="grade-input"><input id="grade-midterm-two" type="number" min="0" step="any" inputmode="decimal" placeholder="—" autocomplete="off" data-grade-score><span aria-hidden="true">%</span></span></label>
-<label class="grade-field" for="grade-final"><span>Final Exam <small>(<span data-final-weight>35%</span>)</small></span><span class="grade-input"><input id="grade-final" type="number" min="0" step="any" inputmode="decimal" placeholder="—" autocomplete="off" data-grade-score><span aria-hidden="true">%</span></span></label>
-<label class="grade-field" for="grade-extra"><span>Extra credit <small>(percentage points)</small></span><span class="grade-input"><input id="grade-extra" type="number" min="0" max="3" step="any" inputmode="decimal" placeholder="0" autocomplete="off" data-grade-extra><span aria-hidden="true">pp</span></span></label>
-</div><p class="grade-help">Enter your extra credit (up to 3 percentage points). Leave blank for no extra credit.</p>
-<details class="grade-exceptions"><summary>Approved midterm weight transfers</summary><p class="grade-help">Use these only if your instructor approved transferring a missed midterm's weight to the final exam.</p><label><input type="checkbox" data-transfer-one> Transfer Midterm 1 weight to final</label><label><input type="checkbox" data-transfer-two> Transfer Midterm 2 weight to final</label></details></fieldset>
-<div class="grade-result" role="status" aria-live="polite"><span>Estimated course grade</span><strong data-grade-result>—</strong><p data-grade-note>Enter at least one graded score to calculate your grade.</p></div>
-<p class="grade-help">Midterm Exam 1 is worth 20% (corrected from the syllabus). Only entered grades are included in the current weighted average; extra credit is added afterward. Letter grades use the syllabus cutoffs without rounding up. Scores are not saved or transmitted.</p>
-<button class="grade-reset" type="button" data-grade-reset>Clear scores</button>
+<p class="grade-help">Enter points earned. Leave ungraded work blank; enter 0 for an earned zero. Scores stay in your browser.</p>
+<fieldset><legend>Homework <small>· 10%</small></legend>
+<div class="grade-homework"><label class="grade-field" for="grade-hw-1"><span>HW 1</span><span class="grade-input"><input id="grade-hw-1" type="number" min="0" step="any" inputmode="decimal" placeholder="—" autocomplete="off" data-grade-score><span class="grade-denom">/ 100</span></span></label>
+<label class="grade-field" for="grade-hw-2"><span>HW 2</span><span class="grade-input"><input id="grade-hw-2" type="number" min="0" step="any" inputmode="decimal" placeholder="—" autocomplete="off" data-grade-score><span class="grade-denom">/ 100</span></span></label>
+<label class="grade-field" for="grade-hw-3"><span>HW 3</span><span class="grade-input"><input id="grade-hw-3" type="number" min="0" step="any" inputmode="decimal" placeholder="—" autocomplete="off" data-grade-score><span class="grade-denom">/ 100</span></span></label>
+<label class="grade-field" for="grade-hw-4"><span>HW 4</span><span class="grade-input"><input id="grade-hw-4" type="number" min="0" step="any" inputmode="decimal" placeholder="—" autocomplete="off" data-grade-score><span class="grade-denom">/ 100</span></span></label>
+<label class="grade-field" for="grade-hw-5"><span>HW 5</span><span class="grade-input"><input id="grade-hw-5" type="number" min="0" step="any" inputmode="decimal" placeholder="—" autocomplete="off" data-grade-score><span class="grade-denom">/ 100</span></span></label>
+<label class="grade-field" for="grade-hw-6"><span>HW 6</span><span class="grade-input"><input id="grade-hw-6" type="number" min="0" step="any" inputmode="decimal" placeholder="—" autocomplete="off" data-grade-score><span class="grade-denom">/ 100</span></span></label>
+<label class="grade-field" for="grade-hw-7"><span>HW 7</span><span class="grade-input"><input id="grade-hw-7" type="number" min="0" step="any" inputmode="decimal" placeholder="—" autocomplete="off" data-grade-score><span class="grade-denom">/ 100</span></span></label>
+<label class="grade-field" for="grade-hw-8"><span>HW 8</span><span class="grade-input"><input id="grade-hw-8" type="number" min="0" step="any" inputmode="decimal" placeholder="—" autocomplete="off" data-grade-score><span class="grade-denom">/ 100</span></span></label>
+<label class="grade-field" for="grade-hw-9"><span>HW 9</span><span class="grade-input"><input id="grade-hw-9" type="number" min="0" step="any" inputmode="decimal" placeholder="—" autocomplete="off" data-grade-score><span class="grade-denom">/ 100</span></span></label></div>
+<p class="grade-help">Homework 10 is ungraded.</p></fieldset>
+<fieldset><legend>Assessments</legend><div class="grade-assessments">
+<label class="grade-field" for="grade-prof"><span>Professionalism <small>(10%)</small></span><span class="grade-input"><input id="grade-prof" type="number" min="0" step="any" inputmode="decimal" placeholder="—" autocomplete="off" data-grade-score><span class="grade-denom">/ 10</span></span></label>
+<label class="grade-field" for="grade-midterm-one"><span>Midterm 1 <small>(20%)</small></span><span class="grade-input"><input id="grade-midterm-one" type="number" min="0" step="any" inputmode="decimal" placeholder="—" autocomplete="off" data-grade-score><span class="grade-denom">/ 42</span></span></label>
+<label class="grade-field" for="grade-midterm-two"><span>Midterm 2 <small>(25%)</small></span><span class="grade-input"><input id="grade-midterm-two" type="number" min="0" step="any" inputmode="decimal" placeholder="—" autocomplete="off" data-grade-score><span class="grade-denom">/ 56</span></span></label>
+<div class="grade-field"><label for="grade-final">Final exam <small>(<span data-final-weight>35%</span>)</small></label><div class="grade-input grade-final-input"><input id="grade-final" type="number" min="0" step="any" inputmode="decimal" placeholder="—" autocomplete="off" data-grade-score><span aria-hidden="true">/</span><input id="grade-final-max" type="number" min="0.01" step="any" inputmode="decimal" placeholder="Total" autocomplete="off" aria-label="Final exam total possible points" data-final-max></div></div>
+</div>
+<details class="grade-exceptions"><summary>Approved midterm weight transfers</summary><label><input type="checkbox" data-transfer-one> Transfer Midterm 1 weight to final</label><label><input type="checkbox" data-transfer-two> Transfer Midterm 2 weight to final</label></details></fieldset>
+<fieldset><legend>Extra credit</legend><div class="grade-extras">
+<label class="grade-field" for="grade-extra-oct12"><span>October 12 <small>(+1 pp)</small></span><span class="grade-input"><input id="grade-extra-oct12" type="number" min="0" max="2" step="any" inputmode="decimal" placeholder="—" autocomplete="off" data-grade-extra><span class="grade-denom">/ 2</span></span></label>
+<label class="grade-field" for="grade-extra-nov9"><span>November 9 <small>(+1 pp)</small></span><span class="grade-input"><input id="grade-extra-nov9" type="number" min="0" max="1" step="any" inputmode="decimal" placeholder="—" autocomplete="off" data-grade-extra><span class="grade-denom">/ 1</span></span></label>
+<label class="grade-field" for="grade-extra-nov11"><span>November 11 <small>(+1.25 pp)</small></span><span class="grade-input"><input id="grade-extra-nov11" type="number" min="0" max="3" step="any" inputmode="decimal" placeholder="—" autocomplete="off" data-grade-extra><span class="grade-denom">/ 3</span></span></label>
+</div></fieldset>
+<div class="grade-result" role="status" aria-live="polite"><span>Estimated course grade</span><strong data-grade-result>—</strong><p data-grade-note>Enter at least one graded score.</p></div>
+<div class="grade-bottom"><span class="grade-help">Unofficial estimate; no rounding up.</span><button class="grade-reset" type="button" data-grade-reset>Clear scores</button></div>
 </div></details>
 </div>
 </main>
@@ -250,36 +258,43 @@
 </div>
 </footer>
 <script>
-function calculateGrade(scores, extra, transfer1=false, transfer2=false) {
+function calculateGrade(scores, finalMax, extraScores, transfer1=false, transfer2=false) {
   const weights=[...Array(9).fill(10/9),10,transfer1?0:20,transfer2?0:25,35+(transfer1?20:0)+(transfer2?25:0)];
+  const maxima=[...Array(9).fill(100),10,42,56,finalMax];
   let earned=0,weight=0;
-  for(let i=0;i<weights.length;i++){const score=scores[i];if(weights[i]&&score!==null){earned+=weights[i]*score;weight+=weights[i];}}
+  for(let i=0;i<weights.length;i++){
+    if(!weights[i]||scores[i]===null)continue;
+    if(!Number.isFinite(scores[i])||scores[i]<0||!Number.isFinite(maxima[i])||maxima[i]<=0)return null;
+    earned+=weights[i]*scores[i]/maxima[i];weight+=weights[i];
+  }
   if(!weight)return null;
-  const grade=earned/weight+extra;
+  const extra=extraScores.reduce((sum,score,i)=>sum+(score??0)*[1/2,1,1.25/3][i],0);
+  const grade=100*earned/weight+extra;
   const scale=[[93,"A"],[90,"A-"],[87,"B+"],[83,"B"],[80,"B-"],[77,"C+"],[73,"C"],[70,"C-"],[67,"D+"],[63,"D"],[60,"D-"],[-Infinity,"F"]];
   const letter=scale.find(([cutoff])=>grade+1e-10>=cutoff)[1];
-  return {grade,letter,weight,totalWeight:100};
+  return {grade,letter,weight,extra};
 }
-function initGradeCalculator() {
+function initGradeCalculator(){
   const root=document.getElementById("macro-grade-calculator");
   if(!root)return;
-  const scores=[...root.querySelectorAll("[data-grade-score]")], extra=root.querySelector("[data-grade-extra]"), transfer1=root.querySelector("[data-transfer-one]"),transfer2=root.querySelector("[data-transfer-two]"),result=root.querySelector("[data-grade-result]"),note=root.querySelector("[data-grade-note]");
+  const scores=[...root.querySelectorAll("[data-grade-score]")],extras=[...root.querySelectorAll("[data-grade-extra]")],finalMax=root.querySelector("[data-final-max]"),t1=root.querySelector("[data-transfer-one]"),t2=root.querySelector("[data-transfer-two]"),result=root.querySelector("[data-grade-result]"),note=root.querySelector("[data-grade-note]");
+  const number=x=>x.disabled||x.value.trim()===""?null:x.valueAsNumber;
   function update(){
-    scores[10].disabled=transfer1.checked;scores[11].disabled=transfer2.checked;
-    root.querySelector("[data-final-weight]").textContent=35+(transfer1.checked?20:0)+(transfer2.checked?25:0)+"%";
-    const inputs=[...scores.filter(x=>!x.disabled),extra];
-    if(inputs.some(x=>!x.validity.valid)){result.textContent="—";note.textContent="Enter valid, nonnegative percentages and extra credit between 0 and 3.";return;}
-    const values=scores.map(x=>x.disabled||x.value.trim()===""?null:x.valueAsNumber);
-    const answer=calculateGrade(values,extra.value.trim()===""?0:extra.valueAsNumber,transfer1.checked,transfer2.checked);
-    if(!answer){result.textContent="—";note.textContent="Enter at least one graded score to calculate your grade.";return;}
-    const display=(Math.floor(answer.grade*100+1e-8)/100).toFixed(2);
-    result.textContent=display+"% ("+answer.letter+")";
-    const complete=Math.abs(answer.weight-answer.totalWeight)<1e-8;
-    note.textContent=(complete?"Estimated final grade.":"Current grade based only on entered scores.")+" Includes the entered extra-credit percentage points. Not an official grade.";
+    scores[10].disabled=t1.checked;scores[11].disabled=t2.checked;
+    root.querySelector("[data-final-weight]").textContent=35+(t1.checked?20:0)+(t2.checked?25:0)+"%";
+    const inputs=[...scores.filter(x=>!x.disabled),...extras,finalMax];
+    if(inputs.some(x=>!x.validity.valid)){result.textContent="—";note.textContent="Check your point values.";return;}
+    const values=scores.map(number),max=number(finalMax);
+    const finalPending=values[12]!==null&&!(max>0);
+    if(finalPending)values[12]=null;
+    const answer=calculateGrade(values,max,extras.map(number),t1.checked,t2.checked);
+    if(!answer){result.textContent="—";note.textContent=finalPending?"Enter the total possible final exam points.":"Enter at least one graded score.";return;}
+    result.textContent=(Math.floor(answer.grade*100+1e-8)/100).toFixed(2)+"% ("+answer.letter+")";
+    note.textContent=(Math.abs(answer.weight-100)<1e-8?"Estimated final grade":"Current grade")+" · Extra credit: +"+Number(answer.extra.toFixed(4))+" pp"+(finalPending?" · Enter final exam total to include it.":"");
   }
   root.addEventListener("input",update);
   root.addEventListener("change",update);
-  root.querySelector("[data-grade-reset]").addEventListener("click",()=>{scores.forEach(x=>{x.value="";});extra.value="";transfer1.checked=false;transfer2.checked=false;update();});
+  root.querySelector("[data-grade-reset]").addEventListener("click",()=>{[...scores,...extras,finalMax].forEach(x=>x.value="");t1.checked=false;t2.checked=false;update();});
   update();
 }
 initGradeCalculator();

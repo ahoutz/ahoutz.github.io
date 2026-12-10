@@ -213,8 +213,8 @@
 <label class="grade-field" for="grade-midterm-one"><span>Midterm Exam 1 <small>(20%)</small></span><span class="grade-input"><input id="grade-midterm-one" type="number" min="0" step="any" inputmode="decimal" placeholder="—" autocomplete="off" data-grade-score><span aria-hidden="true">%</span></span></label>
 <label class="grade-field" for="grade-midterm-two"><span>Midterm Exam 2 <small>(25%)</small></span><span class="grade-input"><input id="grade-midterm-two" type="number" min="0" step="any" inputmode="decimal" placeholder="—" autocomplete="off" data-grade-score><span aria-hidden="true">%</span></span></label>
 <label class="grade-field" for="grade-final"><span>Final Exam <small>(<span data-final-weight>35%</span>)</small></span><span class="grade-input"><input id="grade-final" type="number" min="0" step="any" inputmode="decimal" placeholder="—" autocomplete="off" data-grade-score><span aria-hidden="true">%</span></span></label>
-<label class="grade-field" for="grade-extra"><span>Extra credit <small>(percentage points)</small></span><span class="grade-input"><input id="grade-extra" type="number" min="0" max="3" step="any" inputmode="decimal" value="3" autocomplete="off" data-grade-extra><span aria-hidden="true">pp</span></span></label>
-</div><p class="grade-help">The 3 percentage points of course extra credit are included by default.</p>
+<label class="grade-field" for="grade-extra"><span>Extra credit <small>(percentage points)</small></span><span class="grade-input"><input id="grade-extra" type="number" min="0" max="3" step="any" inputmode="decimal" placeholder="0" autocomplete="off" data-grade-extra><span aria-hidden="true">pp</span></span></label>
+</div><p class="grade-help">Enter your extra credit (up to 3 percentage points). Leave blank for no extra credit.</p>
 <details class="grade-exceptions"><summary>Approved midterm weight transfers</summary><p class="grade-help">Use these only if your instructor approved transferring a missed midterm's weight to the final exam.</p><label><input type="checkbox" data-transfer-one> Transfer Midterm 1 weight to final</label><label><input type="checkbox" data-transfer-two> Transfer Midterm 2 weight to final</label></details></fieldset>
 <div class="grade-result" role="status" aria-live="polite"><span>Estimated course grade</span><strong data-grade-result>—</strong><p data-grade-note>Enter at least one graded score to calculate your grade.</p></div>
 <p class="grade-help">Midterm Exam 1 is worth 20% (corrected from the syllabus). Only entered grades are included in the current weighted average; extra credit is added afterward. Letter grades use the syllabus cutoffs without rounding up. Scores are not saved or transmitted.</p>
@@ -279,7 +279,7 @@ function initGradeCalculator() {
   }
   root.addEventListener("input",update);
   root.addEventListener("change",update);
-  root.querySelector("[data-grade-reset]").addEventListener("click",()=>{scores.forEach(x=>{x.value="";});extra.value="3";transfer1.checked=false;transfer2.checked=false;update();});
+  root.querySelector("[data-grade-reset]").addEventListener("click",()=>{scores.forEach(x=>{x.value="";});extra.value="";transfer1.checked=false;transfer2.checked=false;update();});
   update();
 }
 initGradeCalculator();

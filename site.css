@@ -373,7 +373,7 @@ line-height:1.8}
 .course-table td:last-child{padding-right:0}
 .course-table .resource-links{gap:3px;
 flex-direction:column}
-.teaching-page .archive-title{margin-top:38px}
+.teaching-page .archive-title{margin-top:64px}
 .home-section .course-row{display:block}
 .home-section .course-row .resource-links{margin-top:12px}
 .paper{display:block;
@@ -406,7 +406,7 @@ margin:6px 0 0}
 .section-context.current-course-context{display:inline-block;
 margin:0 0 0 10px;
 white-space:nowrap}
-.teaching-page .archive-title{margin-top:30px}
+.teaching-page .archive-title{margin-top:48px}
 }
 
 /* Open layouts, clear type, and compact controls. */

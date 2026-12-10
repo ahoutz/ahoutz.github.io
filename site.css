@@ -313,12 +313,17 @@ gap:10px}
 .course-heading h2{font-size:1.35rem}
 .resource-count{white-space:nowrap;
 padding-top:4px}
-.footer-grid{grid-template-columns:1fr;
-gap:10px}
-.footer p{margin-bottom:10px}
+.footer-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+gap:12px 18px}
+.footer-grid>div:first-child{grid-column:1/-1}
+.footer-grid>div{min-width:0}
+.footer-grid p{margin-bottom:0;line-height:1.5}
+.footer-grid .small-label{margin-bottom:5px}
+.footer-grid a{overflow-wrap:anywhere}
+.footer>.wrap{padding-top:22px;padding-bottom:18px}
 .footer-bottom{flex-direction:column;
 gap:5px;
-margin-top:12px}
+margin-top:16px}
 }
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}

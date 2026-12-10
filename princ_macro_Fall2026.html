@@ -217,7 +217,7 @@
 <label class="grade-field" for="grade-prof"><span>Professionalism <small>(10%)</small></span><span class="grade-input"><input id="grade-prof" type="number" min="0" step="any" inputmode="decimal" placeholder="—" autocomplete="off" data-grade-score><span class="grade-denom">/ 10</span></span></label>
 <label class="grade-field" for="grade-midterm-one"><span>Midterm 1 <small>(20%)</small></span><span class="grade-input"><input id="grade-midterm-one" type="number" min="0" step="any" inputmode="decimal" placeholder="—" autocomplete="off" data-grade-score><span class="grade-denom">/ 42</span></span></label>
 <label class="grade-field" for="grade-midterm-two"><span>Midterm 2 <small>(25%)</small></span><span class="grade-input"><input id="grade-midterm-two" type="number" min="0" step="any" inputmode="decimal" placeholder="—" autocomplete="off" data-grade-score><span class="grade-denom">/ 56</span></span></label>
-<div class="grade-field"><label for="grade-final">Final exam <small>(<span data-final-weight>35%</span>)</small></label><div class="grade-input grade-final-input"><input id="grade-final" type="number" min="0" step="any" inputmode="decimal" placeholder="—" autocomplete="off" data-grade-score><span aria-hidden="true">/</span><input id="grade-final-max" type="number" min="0.01" step="any" inputmode="decimal" placeholder="Total" autocomplete="off" aria-label="Final exam total possible points" data-final-max></div></div>
+<div class="grade-field"><label for="grade-final">Final exam <small>(<span data-final-weight>35%</span>)</small></label><div class="grade-input grade-final-input"><input id="grade-final" type="number" min="0" step="any" inputmode="decimal" placeholder="—" autocomplete="off" data-grade-score><span class="grade-denom">/ 100</span></div></div>
 </div>
 <details class="grade-exceptions"><summary>Approved midterm weight transfers</summary><label><input type="checkbox" data-transfer-one> Transfer Midterm 1 weight to final</label><label><input type="checkbox" data-transfer-two> Transfer Midterm 2 weight to final</label></details></fieldset>
 <fieldset><legend>Extra credit</legend><div class="grade-extras">
@@ -258,9 +258,9 @@
 </div>
 </footer>
 <script>
-function calculateGrade(scores, finalMax, extraScores, transfer1=false, transfer2=false) {
+function calculateGrade(scores, extraScores, transfer1=false, transfer2=false) {
   const weights=[...Array(9).fill(10/9),10,transfer1?0:20,transfer2?0:25,35+(transfer1?20:0)+(transfer2?25:0)];
-  const maxima=[...Array(9).fill(100),10,42,56,finalMax];
+  const maxima=[...Array(9).fill(100),10,42,56,100];
   let earned=0,weight=0;
   for(let i=0;i<weights.length;i++){
     if(!weights[i]||scores[i]===null)continue;
@@ -277,24 +277,22 @@ function calculateGrade(scores, finalMax, extraScores, transfer1=false, transfer
 function initGradeCalculator(){
   const root=document.getElementById("macro-grade-calculator");
   if(!root)return;
-  const scores=[...root.querySelectorAll("[data-grade-score]")],extras=[...root.querySelectorAll("[data-grade-extra]")],finalMax=root.querySelector("[data-final-max]"),t1=root.querySelector("[data-transfer-one]"),t2=root.querySelector("[data-transfer-two]"),result=root.querySelector("[data-grade-result]"),note=root.querySelector("[data-grade-note]");
+  const scores=[...root.querySelectorAll("[data-grade-score]")],extras=[...root.querySelectorAll("[data-grade-extra]")],t1=root.querySelector("[data-transfer-one]"),t2=root.querySelector("[data-transfer-two]"),result=root.querySelector("[data-grade-result]"),note=root.querySelector("[data-grade-note]");
   const number=x=>x.disabled||x.value.trim()===""?null:x.valueAsNumber;
   function update(){
     scores[10].disabled=t1.checked;scores[11].disabled=t2.checked;
     root.querySelector("[data-final-weight]").textContent=35+(t1.checked?20:0)+(t2.checked?25:0)+"%";
-    const inputs=[...scores.filter(x=>!x.disabled),...extras,finalMax];
+    const inputs=[...scores.filter(x=>!x.disabled),...extras];
     if(inputs.some(x=>!x.validity.valid)){result.textContent="—";note.textContent="Check your point values.";return;}
-    const values=scores.map(number),max=number(finalMax);
-    const finalPending=values[12]!==null&&!(max>0);
-    if(finalPending)values[12]=null;
-    const answer=calculateGrade(values,max,extras.map(number),t1.checked,t2.checked);
-    if(!answer){result.textContent="—";note.textContent=finalPending?"Enter the total possible final exam points.":"Enter at least one graded score.";return;}
+    const values=scores.map(number);
+    const answer=calculateGrade(values,extras.map(number),t1.checked,t2.checked);
+    if(!answer){result.textContent="—";note.textContent="Enter at least one graded score.";return;}
     result.textContent=(Math.floor(answer.grade*100+1e-8)/100).toFixed(2)+"% ("+answer.letter+")";
-    note.textContent=(Math.abs(answer.weight-100)<1e-8?"Estimated final grade":"Current grade")+" · Extra credit: +"+Number(answer.extra.toFixed(4))+" pp"+(finalPending?" · Enter final exam total to include it.":"");
+    note.textContent=(Math.abs(answer.weight-100)<1e-8?"Estimated final grade":"Current grade")+" · Extra credit: +"+Number(answer.extra.toFixed(4))+" pp";
   }
   root.addEventListener("input",update);
   root.addEventListener("change",update);
-  root.querySelector("[data-grade-reset]").addEventListener("click",()=>{[...scores,...extras,finalMax].forEach(x=>x.value="");t1.checked=false;t2.checked=false;update();});
+  root.querySelector("[data-grade-reset]").addEventListener("click",()=>{[...scores,...extras].forEach(x=>x.value="");t1.checked=false;t2.checked=false;update();});
   update();
 }
 initGradeCalculator();

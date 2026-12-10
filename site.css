@@ -887,10 +887,18 @@ transform:rotate(-45deg)}
   .course-resources .topic { gap: 4px; }
 }
 
-/* Gold accents for teaching materials, not course titles or disclosure buttons. */
+/* Gold accents for teaching materials and selected teaching controls. */
 .teaching-page .course-table td a,
 .course-page .page-body a,
 .course-page .course-syllabus a { color: #8b6200; }
 .teaching-page .course-table td a:hover,
 .course-page .page-body a:hover,
 .course-page .course-syllabus a:hover { color: #704d00; }
+
+/* Match the teaching section headings to the archive hover gold. */
+.teaching-page .page-body > h2,
+.teaching-page .archive-toggle,
+.teaching-page .archive-toggle:hover,
+.teaching-page .archive-toggle[aria-expanded=true] { color: var(--link-orange); }
+.course-page .topic .item-tools > button.disclosure { color: #8b6200; }
+.course-page .topic .item-tools > button.disclosure:hover { color: #704d00; }

@@ -864,7 +864,7 @@ transform:rotate(-45deg)}
 .item-tools > .disclosure:hover,
 .item-tools > .disclosure[aria-expanded=true],
 .course-toolbar .button:hover {
-  color: #8b6200;
+  color: var(--link-orange);
   background: transparent;
   text-decoration: underline;
 }
@@ -881,7 +881,7 @@ transform:rotate(-45deg)}
 .course-syllabus .syllabus-link { color: var(--blue); font-weight: 400; }
 .course-table .resource-links a:hover,
 .course-resources .resource-links a:hover,
-.course-syllabus .syllabus-link:hover { color: #8b6200; }
+.course-syllabus .syllabus-link:hover { color: var(--link-orange); }
 @media (max-width: 700px) {
   .research-layout .item-tools { margin-top: 8px; }
   .course-resources .topic { gap: 4px; }
@@ -890,18 +890,18 @@ transform:rotate(-45deg)}
 /* Gold accents for teaching materials and selected teaching controls. */
 .teaching-page .course-table td a,
 .course-page .page-body a,
-.course-page .course-syllabus a { color: #8b6200; }
+.course-page .course-syllabus a { color: var(--link-orange); }
 .teaching-page .course-table td a:hover,
 .course-page .page-body a:hover,
-.course-page .course-syllabus a:hover { color: #704d00; }
+.course-page .course-syllabus a:hover { color: #AC7600; }
 
 /* Match teaching section headings to the resource-link gold. */
 .teaching-page .page-body > h2,
 .teaching-page .archive-toggle,
 .teaching-page .archive-toggle:hover,
-.teaching-page .archive-toggle[aria-expanded=true] { color: #8b6200; }
-.course-page .topic .item-tools > button.disclosure { color: #8b6200; }
-.course-page .topic .item-tools > button.disclosure:hover { color: #704d00; }
+.teaching-page .archive-toggle[aria-expanded=true] { color: var(--link-orange); }
+.course-page .topic .item-tools > button.disclosure { color: var(--link-orange); }
+.course-page .topic .item-tools > button.disclosure:hover { color: #AC7600; }
 
 /* Keep the university label alongside its teaching section heading. */
 .teaching-page .page-body > h2.course-section-heading {

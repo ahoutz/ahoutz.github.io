@@ -919,3 +919,25 @@ transform:rotate(-45deg)}
   white-space: nowrap;
 }
 .teaching-page .section-context .section-dot { color: var(--muted); }
+
+/* Keep the archive heading and university label side by side on phones. */
+@media (max-width: 600px) {
+  .teaching-page .page-body > h2.course-section-heading {
+    flex-wrap: nowrap;
+    column-gap: 6px;
+    font-size: clamp(1rem, 4.5vw, 1.3rem);
+  }
+  .teaching-page .course-section-heading .archive-toggle {
+    font-size: inherit;
+    gap: 6px;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .teaching-page .course-section-heading .section-context {
+    font-size: clamp(.7rem, 3.2vw, .88rem);
+    gap: 6px;
+    min-width: 0;
+    white-space: normal;
+  }
+  .teaching-page .section-dot { flex-shrink: 0; }
+}

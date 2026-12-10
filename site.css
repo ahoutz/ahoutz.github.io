@@ -886,3 +886,11 @@ transform:rotate(-45deg)}
   .research-layout .item-tools { margin-top: 8px; }
   .course-resources .topic { gap: 4px; }
 }
+
+/* Gold accents for teaching materials, not course titles or disclosure buttons. */
+.teaching-page .course-table td a,
+.course-page .page-body a,
+.course-page .course-syllabus a { color: #8b6200; }
+.teaching-page .course-table td a:hover,
+.course-page .page-body a:hover,
+.course-page .course-syllabus a:hover { color: #704d00; }

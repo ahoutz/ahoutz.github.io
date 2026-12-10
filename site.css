@@ -918,4 +918,4 @@ transform:rotate(-45deg)}
   margin: 0;
   white-space: nowrap;
 }
-.teaching-page .section-context .section-dot { color: #8b6200; }
+.teaching-page .section-context .section-dot { color: var(--muted); }

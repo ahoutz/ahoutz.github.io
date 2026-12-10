@@ -134,8 +134,8 @@ max-width:300px;
 line-height:1.55}
 .current-course{border-top:1px solid var(--line)}
 .archive-title{margin-top:40px}
-.teaching-page .page-head{padding-bottom:24px}
-.teaching-page .page-body h2{font-size:1.3rem;
+.teaching-page .page-head{padding-bottom:32px}
+.teaching-page .page-body h2{font-size:1.4rem;
 margin-bottom:14px}
 .page-head{padding:48px 0 26px;
 max-width:840px}
@@ -732,7 +732,7 @@ text-align:left;
 margin:0}
 .course-resources .course-heading .resource-count{margin-left:auto;
 margin-right:16px}
-.archive-toggle{font-size:1.3rem;
+.archive-toggle{font-size:inherit;
 font-weight:600;
 letter-spacing:-.025em;
 padding:0;
@@ -895,11 +895,11 @@ transform:rotate(-45deg)}
 .course-page .page-body a:hover,
 .course-page .course-syllabus a:hover { color: #AC7600; }
 
-/* Match teaching section headings to the resource-link gold. */
+/* Dark section headings keep gold reserved for interactive accents. */
 .teaching-page .page-body > h2,
 .teaching-page .archive-toggle,
-.teaching-page .archive-toggle:hover,
-.teaching-page .archive-toggle[aria-expanded=true] { color: var(--link-orange); }
+.teaching-page .archive-toggle[aria-expanded=true] { color: var(--ink); }
+.teaching-page .archive-toggle:hover { color: var(--link-orange); }
 .course-page .topic .item-tools > button.disclosure { color: var(--link-orange); }
 .course-page .topic .item-tools > button.disclosure:hover { color: #AC7600; }
 
@@ -925,7 +925,7 @@ transform:rotate(-45deg)}
   .teaching-page .page-body > h2.course-section-heading {
     flex-wrap: nowrap;
     column-gap: 6px;
-    font-size: clamp(1rem, 4.5vw, 1.3rem);
+    font-size: clamp(1.1rem, 4.7vw, 1.4rem);
   }
   .teaching-page .course-section-heading .archive-toggle {
     font-size: inherit;

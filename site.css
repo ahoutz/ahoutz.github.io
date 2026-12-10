@@ -902,3 +902,20 @@ transform:rotate(-45deg)}
 .teaching-page .archive-toggle[aria-expanded=true] { color: #8b6200; }
 .course-page .topic .item-tools > button.disclosure { color: #8b6200; }
 .course-page .topic .item-tools > button.disclosure:hover { color: #704d00; }
+
+/* Keep the university label alongside its teaching section heading. */
+.teaching-page .page-body > h2.course-section-heading {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  column-gap: 10px;
+  row-gap: 2px;
+}
+.teaching-page .course-section-heading .section-context {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0;
+  white-space: nowrap;
+}
+.teaching-page .section-context .section-dot { color: #8b6200; }

@@ -210,14 +210,14 @@
 <label class="grade-field" for="grade-hw-9"><span>Homework 9</span><span class="grade-input"><input id="grade-hw-9" type="number" min="0" step="any" inputmode="decimal" placeholder="—" autocomplete="off" data-grade-score><span aria-hidden="true">%</span></span></label></div></fieldset>
 <fieldset><legend>Other assessments</legend><div class="grade-assessments">
 <label class="grade-field" for="grade-prof"><span>Professionalism <small>(10%)</small></span><span class="grade-input"><input id="grade-prof" type="number" min="0" step="any" inputmode="decimal" placeholder="—" autocomplete="off" data-grade-score><span aria-hidden="true">%</span></span></label>
-<label class="grade-field" for="grade-midterm-one"><span>Midterm Exam 1 <small>(15%)</small></span><span class="grade-input"><input id="grade-midterm-one" type="number" min="0" step="any" inputmode="decimal" placeholder="—" autocomplete="off" data-grade-score><span aria-hidden="true">%</span></span></label>
+<label class="grade-field" for="grade-midterm-one"><span>Midterm Exam 1 <small>(20%)</small></span><span class="grade-input"><input id="grade-midterm-one" type="number" min="0" step="any" inputmode="decimal" placeholder="—" autocomplete="off" data-grade-score><span aria-hidden="true">%</span></span></label>
 <label class="grade-field" for="grade-midterm-two"><span>Midterm Exam 2 <small>(25%)</small></span><span class="grade-input"><input id="grade-midterm-two" type="number" min="0" step="any" inputmode="decimal" placeholder="—" autocomplete="off" data-grade-score><span aria-hidden="true">%</span></span></label>
 <label class="grade-field" for="grade-final"><span>Final Exam <small>(<span data-final-weight>35%</span>)</small></span><span class="grade-input"><input id="grade-final" type="number" min="0" step="any" inputmode="decimal" placeholder="—" autocomplete="off" data-grade-score><span aria-hidden="true">%</span></span></label>
 <label class="grade-field" for="grade-extra"><span>Extra credit <small>(percentage points)</small></span><span class="grade-input"><input id="grade-extra" type="number" min="0" max="3" step="any" inputmode="decimal" value="3" autocomplete="off" data-grade-extra><span aria-hidden="true">pp</span></span></label>
 </div><p class="grade-help">The 3 percentage points of course extra credit are included by default.</p>
 <details class="grade-exceptions"><summary>Approved midterm weight transfers</summary><p class="grade-help">Use these only if your instructor approved transferring a missed midterm's weight to the final exam.</p><label><input type="checkbox" data-transfer-one> Transfer Midterm 1 weight to final</label><label><input type="checkbox" data-transfer-two> Transfer Midterm 2 weight to final</label></details></fieldset>
 <div class="grade-result" role="status" aria-live="polite"><span>Estimated course grade</span><strong data-grade-result>—</strong><p data-grade-note>Enter at least one graded score to calculate your grade.</p></div>
-<p class="grade-help">The syllabus weights total 95%. Entered weights are normalized before extra credit is added. Letter grades use the syllabus cutoffs without rounding up. Scores are not saved or transmitted.</p>
+<p class="grade-help">Midterm Exam 1 is worth 20% (corrected from the syllabus). Only entered grades are included in the current weighted average; extra credit is added afterward. Letter grades use the syllabus cutoffs without rounding up. Scores are not saved or transmitted.</p>
 <button class="grade-reset" type="button" data-grade-reset>Clear scores</button>
 </div></details>
 </div>
@@ -251,14 +251,14 @@
 </footer>
 <script>
 function calculateGrade(scores, extra, transfer1=false, transfer2=false) {
-  const weights=[...Array(9).fill(10/9),10,transfer1?0:15,transfer2?0:25,35+(transfer1?15:0)+(transfer2?25:0)];
+  const weights=[...Array(9).fill(10/9),10,transfer1?0:20,transfer2?0:25,35+(transfer1?20:0)+(transfer2?25:0)];
   let earned=0,weight=0;
   for(let i=0;i<weights.length;i++){const score=scores[i];if(weights[i]&&score!==null){earned+=weights[i]*score;weight+=weights[i];}}
   if(!weight)return null;
   const grade=earned/weight+extra;
   const scale=[[93,"A"],[90,"A-"],[87,"B+"],[83,"B"],[80,"B-"],[77,"C+"],[73,"C"],[70,"C-"],[67,"D+"],[63,"D"],[60,"D-"],[-Infinity,"F"]];
   const letter=scale.find(([cutoff])=>grade+1e-10>=cutoff)[1];
-  return {grade,letter,weight,totalWeight:95};
+  return {grade,letter,weight,totalWeight:100};
 }
 function initGradeCalculator() {
   const root=document.getElementById("macro-grade-calculator");
@@ -266,7 +266,7 @@ function initGradeCalculator() {
   const scores=[...root.querySelectorAll("[data-grade-score]")], extra=root.querySelector("[data-grade-extra]"), transfer1=root.querySelector("[data-transfer-one]"),transfer2=root.querySelector("[data-transfer-two]"),result=root.querySelector("[data-grade-result]"),note=root.querySelector("[data-grade-note]");
   function update(){
     scores[10].disabled=transfer1.checked;scores[11].disabled=transfer2.checked;
-    root.querySelector("[data-final-weight]").textContent=35+(transfer1.checked?15:0)+(transfer2.checked?25:0)+"%";
+    root.querySelector("[data-final-weight]").textContent=35+(transfer1.checked?20:0)+(transfer2.checked?25:0)+"%";
     const inputs=[...scores.filter(x=>!x.disabled),extra];
     if(inputs.some(x=>!x.validity.valid)){result.textContent="—";note.textContent="Enter valid, nonnegative percentages and extra credit between 0 and 3.";return;}
     const values=scores.map(x=>x.disabled||x.value.trim()===""?null:x.valueAsNumber);

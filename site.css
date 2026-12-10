@@ -837,3 +837,53 @@ transform:rotate(-45deg)}
   .hero-bio { grid-area: bio; margin-top: 26px; padding-top: 24px; border-top: 1px solid var(--line, #e7e9ec); }
   .hero .profile-links { gap: 8px 20px; margin-top: 20px; }
 }
+
+/* Quiet, text-first controls for papers and teaching materials. */
+.item-tools > .document-link,
+.item-tools > .disclosure,
+.course-toolbar .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--blue);
+  font-size: .9rem;
+  font-weight: 400;
+  line-height: 1.5;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+.item-tools > .document-link::before { content: none; }
+.item-tools > .disclosure::after { width: 5px; height: 5px; }
+.item-tools > .document-link:hover,
+.item-tools > .disclosure:hover,
+.item-tools > .disclosure[aria-expanded=true],
+.course-toolbar .button:hover {
+  color: #8b6200;
+  background: transparent;
+  text-decoration: underline;
+}
+.research-layout .item-tools,
+.course-resources .topic .item-tools {
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 20px;
+}
+.research-layout .item-tools > * { min-width: 0; width: auto; }
+.course-table .resource-links a,
+.course-resources .resource-links a,
+.course-syllabus .syllabus-link { color: var(--blue); font-weight: 400; }
+.course-table .resource-links a:hover,
+.course-resources .resource-links a:hover,
+.course-syllabus .syllabus-link:hover { color: #8b6200; }
+@media (max-width: 700px) {
+  .research-layout .item-tools { margin-top: 8px; }
+  .course-resources .topic { gap: 4px; }
+}

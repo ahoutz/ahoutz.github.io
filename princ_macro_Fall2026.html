@@ -231,7 +231,7 @@
 <label class="grade-field" for="grade-extra-nov11"><span>November 11 <small>(+1.25 pp)</small></span><span class="grade-input"><input id="grade-extra-nov11" type="number" min="0" max="3" step="any" inputmode="decimal" placeholder="—" autocomplete="off" data-grade-extra><span class="grade-denom">/ 3</span></span></label>
 </div></fieldset>
 <div class="grade-result" role="status" aria-live="polite"><span>Estimated course grade</span><strong data-grade-result>—</strong><p data-grade-note>Enter at least one graded score.</p></div>
-<div class="grade-bottom"><span class="grade-help">Unofficial estimate; no rounding up.</span><button class="grade-reset" type="button" data-grade-reset>Clear scores</button></div>
+<div class="grade-bottom"><span class="grade-help">Unofficial estimate; percentage rounded to the nearest hundredth.</span><button class="grade-reset" type="button" data-grade-reset>Clear scores</button></div>
 </div></details>
 </div>
 </main>
@@ -292,7 +292,7 @@ function initGradeCalculator(){
     const values=scores.map(number);
     const answer=calculateGrade(values,extras.map(number),t1.checked,t2.checked);
     if(!answer){result.textContent="—";note.textContent="Enter at least one graded score.";return;}
-    result.textContent=(Math.floor(answer.grade*100+1e-8)/100).toFixed(2)+"% ("+answer.letter+")";
+    result.textContent=(Math.round(answer.grade*100+1e-8)/100).toFixed(2)+"% ("+answer.letter+")";
     note.textContent=(Math.abs(answer.weight-100)<1e-8?"Estimated final grade":"Current grade")+" · Extra credit: +"+Number(answer.extra.toFixed(4))+" pp";
   }
   root.addEventListener("input",update);

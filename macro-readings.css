@@ -1,0 +1,32 @@
+.macro-page .course-resources{display:grid;grid-template-columns:minmax(0,1fr) minmax(140px,180px) max-content;column-gap:20px}
+.macro-page .course-toolbar,.macro-page .no-results{grid-column:1/-1}
+.macro-page .course-resources .course-heading,.macro-page .course-resources .topic{grid-column:1/-1;display:grid;grid-template-columns:subgrid}
+.macro-page .macro-topic-heading h2{grid-column:1}
+.macro-page .macro-readings-heading{grid-column:2;font-size:.875rem;text-transform:uppercase;letter-spacing:.08em;font-weight:650;color:#505860}
+.macro-page .macro-topic-heading .resource-count{grid-column:3;justify-self:end;white-space:nowrap}
+.macro-page .course-resources .topic h3{grid-column:1;grid-row:1}
+.macro-page .course-resources .topic .item-tools{display:contents}
+.macro-page .course-resources .topic .item-tools>.document-link{grid-column:3;grid-row:1}
+.macro-page .course-resources .topic .item-tools>.disclosure{grid-column:1;grid-row:2;justify-self:start}
+.macro-page .course-resources .topic .detail-panel{grid-column:1/-1;grid-row:3}
+.macro-page .topic-readings{grid-column:2;grid-row:1;min-width:0;font-size:.9rem;line-height:1.6}
+.macro-page .course-resources .resource .readings-disclosure{margin:0}
+.macro-page .readings-disclosure>summary{display:none}
+.macro-page .reading-list p{margin:0}
+@media(max-width:700px){
+ .macro-page .course-resources{display:block}
+ .macro-page .course-resources .course-heading{grid-template-columns:1fr auto}
+ .macro-page .macro-readings-heading{display:none}
+ .macro-page .macro-topic-heading .resource-count{grid-column:2}
+ .macro-page .course-resources .topic{grid-template-columns:max-content max-content minmax(0,1fr);column-gap:20px}
+ .macro-page .course-resources .topic h3{grid-column:1/-1;grid-row:1}
+ .macro-page .course-resources .topic .item-tools>.document-link{grid-column:1;grid-row:2;align-self:start}
+ .macro-page .course-resources .topic .item-tools>.disclosure{grid-column:2;grid-row:2;align-self:start}
+ .macro-page .course-resources .topic .detail-panel{grid-column:1/-1;grid-row:3}
+ .macro-page .topic-readings{grid-column:3;grid-row:2;align-self:start}
+ .macro-page .readings-disclosure>summary{display:flex;align-items:center;gap:8px;min-height:44px;width:fit-content;list-style:none;color:var(--link-orange);font-size:.9rem;font-weight:400;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+ .macro-page .readings-disclosure>summary::-webkit-details-marker{display:none}
+ .macro-page .readings-disclosure>summary::after{content:"";width:5px;height:5px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(45deg);margin-top:-3px}
+ .macro-page .readings-disclosure[open]>summary::after{transform:rotate(225deg);margin-top:3px}
+ .macro-page .reading-list{border-left:2px solid var(--accent);padding:8px 0 0 20px}
+}

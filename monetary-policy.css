@@ -8,7 +8,8 @@
 .monetary-schedule .quiz-col{width:12%}
 .monetary-schedule thead{background:#F0EEE8}
 .monetary-schedule thead th{font-size:.875rem;text-transform:uppercase;letter-spacing:.06em;font-weight:600;border-top:1px solid #e5e1d8;border-bottom:1px solid #e5e1d8;padding:12px 24px 12px 0;color:#505860}
-.monetary-schedule thead th:first-child{padding-left:12px}
+.monetary-schedule thead th:first-child{position:relative;padding-left:0}
+.monetary-schedule thead th:first-child::before{content:"";position:absolute;top:-1px;bottom:-1px;right:100%;width:12px;background:#F0EEE8;border-top:1px solid #e5e1d8;border-bottom:1px solid #e5e1d8;border-radius:4px 0 0 4px}
 .monetary-schedule thead .count-cell{text-align:right;padding-right:12px;letter-spacing:0;text-transform:none;font-weight:400}
 .monetary-schedule tbody th,.monetary-schedule tbody td{padding:26px 24px 26px 0;vertical-align:top;border-bottom:1px solid var(--line);font-weight:400}
 .monetary-schedule tbody td:last-child{padding-right:0}
@@ -81,3 +82,5 @@
 }
 @media(max-width:600px){.grade-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.grade-fields,.grade-quizzes{gap:10px 12px}.grade-field{font-size:.82rem}.grade-input{gap:4px}.grade-input input{padding:5px 6px}.grade-bottom{align-items:flex-start}}
 @media(max-width:340px){.grade-quizzes{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+@media(max-width:600px){.monetary-schedule thead th:first-child::before{width:8px}}

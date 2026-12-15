@@ -32,7 +32,7 @@ function initializeMonetaryCalculator() {
   const note = root.querySelector('[data-grade-note]');
   const storageNote = root.querySelector('[data-storage-note]');
   const removeQuiz = root.querySelector('[data-remove-quiz]');
-  const storageKey = 'ahoutz-monetary-spring-2027-grades-v2';
+  const storageKey = 'ahoutz-monetary-spring-2027-grades-v3';
   const quizInputs = () => [...quizFields.querySelectorAll('input')];
   const assessmentInputs = [...root.querySelectorAll('.grade-fields [data-grade-score]')];
   const allInputs = () => [...quizInputs(), ...assessmentInputs];
@@ -59,7 +59,12 @@ function initializeMonetaryCalculator() {
     return input;
   }
   try {
-    const saved = JSON.parse(localStorage.getItem(storageKey) || 'null');
+    const current = localStorage.getItem(storageKey);
+    const saved = JSON.parse(current || localStorage.getItem('ahoutz-monetary-spring-2027-grades-v2') || 'null');
+    // Remove the former slots for weeks 6, 7, 9, and 16 when migrating the default list.
+    if (!current && Array.isArray(saved?.quizzes) && saved.quizzes.length === 15) {
+      saved.quizzes = saved.quizzes.filter((_, index) => ![5, 6, 8, 14].includes(index));
+    }
     if (saved && typeof saved === 'object') {
       if (Array.isArray(saved.quizzes) && saved.quizzes.length > 0 && saved.quizzes.length <= 100) {
         quizFields.replaceChildren();

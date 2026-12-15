@@ -20,6 +20,8 @@
 .monetary-schedule .item-tools .disclosure{color:var(--link-orange)}
 .monetary-schedule .detail-panel{padding-top:8px;margin-top:0}
 .monetary-schedule .detail-panel p{font-size:.94rem;line-height:1.7;margin:0}
+.monetary-schedule .resource .readings-disclosure{margin:0}
+.readings-disclosure>summary{display:none}
 .weekly-readings{font-size:.9rem;line-height:1.6;overflow-wrap:anywhere}
 .reading-day{margin:0 0 14px}
 .reading-day:last-child{margin-bottom:0}
@@ -69,7 +71,8 @@
  .monetary-schedule,.monetary-schedule tbody,.monetary-schedule tr,.monetary-schedule tbody th,.monetary-schedule td{display:block;width:100%}
  .monetary-schedule colgroup{display:none}
  .monetary-schedule thead{display:block;width:100%}
- .monetary-schedule thead tr{display:grid;grid-template-columns:1fr 1fr auto}
+ .monetary-schedule thead tr{display:grid;grid-template-columns:1fr auto}
+ .monetary-schedule thead th:nth-child(2){display:none}
  .monetary-schedule thead th{display:block;width:auto;padding:12px 8px;font-size:.8rem}
  .monetary-schedule{margin-top:20px}
  .monetary-schedule .resource{padding:22px 0;border-bottom:1px solid var(--line)}
@@ -84,3 +87,14 @@
 @media(max-width:340px){.grade-quizzes{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 @media(max-width:600px){.monetary-schedule thead th:first-child::before{width:8px}}
+
+@media(max-width:700px){
+ .monetary-schedule .weekly-readings::before{display:none}
+ .monetary-schedule .weekly-readings:has(.readings-disclosure){margin-top:0}
+ .readings-disclosure>summary{display:flex;align-items:center;gap:8px;min-height:44px;width:fit-content;list-style:none;color:var(--link-orange);font-size:.9rem;font-weight:400;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+ .readings-disclosure>summary::-webkit-details-marker{display:none}
+ .readings-disclosure>summary::after{content:"";width:5px;height:5px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(45deg);margin-top:-3px}
+ .readings-disclosure[open]>summary::after{transform:rotate(225deg);margin-top:3px}
+ .readings-disclosure .reading-list{padding:8px 0 6px}
+}
+

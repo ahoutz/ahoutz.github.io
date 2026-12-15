@@ -128,5 +128,17 @@ function initializeMonetaryCalculator() {
   update();
 }
 
-if (typeof document !== 'undefined') initializeMonetaryCalculator();
+function initializeWeeklyReadings() {
+  const readings = [...document.querySelectorAll('.readings-disclosure')];
+  if (!readings.length) return;
+  const mobile = window.matchMedia('(max-width: 700px)');
+  const update = () => readings.forEach(details => {details.open = !mobile.matches;});
+  update();
+  mobile.addEventListener('change', update);
+}
+
+if (typeof document !== 'undefined') {
+  initializeMonetaryCalculator();
+  initializeWeeklyReadings();
+}
 if (typeof module !== 'undefined' && module.exports) module.exports = {calculateMonetaryGrade};

@@ -95,6 +95,6 @@
  .readings-disclosure>summary::-webkit-details-marker{display:none}
  .readings-disclosure>summary::after{content:"";width:5px;height:5px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(45deg);margin-top:-3px}
  .readings-disclosure[open]>summary::after{transform:rotate(225deg);margin-top:3px}
- .readings-disclosure .reading-list{padding:8px 0 6px}
+ .readings-disclosure .reading-list{border-left:2px solid var(--accent);padding:8px 0 0 20px}
 }
 

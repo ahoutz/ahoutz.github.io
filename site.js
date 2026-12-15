@@ -25,7 +25,7 @@ document.querySelectorAll('[data-resource-search]').forEach(input => {
       visible += Number(match);
     });
     const count = document.querySelector('.resource-count');
-    if (count) count.textContent = `${visible} of ${resources.length} topics`;
+    if (count) count.textContent = `${visible} of ${resources.length} ${input.dataset.resourceUnit || 'topics'}`;
     document.querySelector('.no-results').hidden = visible > 0;
   });
 });
@@ -37,3 +37,4 @@ document.querySelectorAll('[data-disclosure]').forEach(button => {
     panel.hidden = !expanded;
   });
 });
+

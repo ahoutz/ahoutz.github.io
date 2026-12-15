@@ -1,37 +1,76 @@
 'use strict';
 
 function calculateMonetaryGrade(scores, transferMidterm = false) {
-  const weights = {quizzes:30, professionalism:10, midterm:transferMidterm ? 0 : 30, project:transferMidterm ? 60 : 30};
+  const quizzes = scores.quizzes || [];
+  if (!Array.isArray(quizzes) || !quizzes.length) return null;
+  const pieces = quizzes.map(score => ({score, maximum:5, weight:30 / quizzes.length}));
+  pieces.push({score:scores.professionalism, maximum:10, weight:10},
+    {score:scores.midterm, maximum:100, weight:transferMidterm ? 0 : 30},
+    {score:scores.project, maximum:100, weight:transferMidterm ? 60 : 30});
   let earned = 0, weight = 0;
-  for (const [key, categoryWeight] of Object.entries(weights)) {
-    const score = scores[key];
+  for (const piece of pieces) {
+    const {score, maximum, weight:categoryWeight} = piece;
     if (!categoryWeight || score === null || score === undefined) continue;
-    if (!Number.isFinite(score) || score < 0 || score > 100) return null;
-    earned += score * categoryWeight;
+    if (!Number.isFinite(score) || score < 0 || score > maximum) return null;
+    earned += score / maximum * categoryWeight;
     weight += categoryWeight;
   }
   if (!weight) return null;
-  const grade = earned / weight;
+  const unroundedGrade = 100 * earned / weight;
+  // Absorb floating-point noise at exact hundredths before rounding upward.
+  const grade = Math.max(0, Math.ceil(unroundedGrade * 100 - 1e-8) / 100);
   const scale = [[93,'A'],[90,'A−'],[87,'B+'],[83,'B'],[80,'B−'],[77,'C+'],[73,'C'],[70,'C−'],[67,'D+'],[63,'D'],[60,'D−'],[-Infinity,'F']];
-  return {grade, letter:scale.find(([minimum]) => grade >= minimum)[1], weight};
+  return {grade, unroundedGrade, letter:scale.find(([minimum]) => grade >= minimum)[1], weight};
 }
 
 function initializeMonetaryCalculator() {
   const root = document.getElementById('monetary-grade-calculator');
   if (!root) return;
-  const inputs = [...root.querySelectorAll('[data-grade-score]')];
+  const quizFields = root.querySelector('[data-quiz-fields]');
   const transfer = root.querySelector('[data-grade-transfer]');
   const result = root.querySelector('[data-grade-result]');
   const note = root.querySelector('[data-grade-note]');
   const storageNote = root.querySelector('[data-storage-note]');
-  const storageKey = 'ahoutz-monetary-spring-2027-grades-v1';
+  const removeQuiz = root.querySelector('[data-remove-quiz]');
+  const storageKey = 'ahoutz-monetary-spring-2027-grades-v2';
+  const quizInputs = () => [...quizFields.querySelectorAll('input')];
+  const assessmentInputs = [...root.querySelectorAll('.grade-fields [data-grade-score]')];
+  const allInputs = () => [...quizInputs(), ...assessmentInputs];
   let storageAvailable = true;
+
+  function addQuiz() {
+    const number = quizInputs().length + 1;
+    const label = document.createElement('label');
+    label.className = 'grade-field';
+    label.htmlFor = 'grade-quiz-' + number;
+    const title = document.createElement('span');
+    title.textContent = 'Quiz ' + number;
+    const wrapper = document.createElement('span');
+    wrapper.className = 'grade-input';
+    const input = document.createElement('input');
+    Object.assign(input, {id:label.htmlFor, type:'number', min:'0', max:'5', step:'any', inputMode:'decimal', placeholder:'—', autocomplete:'off'});
+    input.dataset.gradeScore = 'quiz-' + number;
+    const denominator = document.createElement('span');
+    denominator.className = 'grade-denom';
+    denominator.textContent = '/ 5';
+    wrapper.append(input, denominator);
+    label.append(title, wrapper);
+    quizFields.append(label);
+    return input;
+  }
   try {
     const saved = JSON.parse(localStorage.getItem(storageKey) || 'null');
     if (saved && typeof saved === 'object') {
-      inputs.forEach(input => {
+      if (Array.isArray(saved.quizzes) && saved.quizzes.length > 0 && saved.quizzes.length <= 100) {
+        quizFields.replaceChildren();
+        saved.quizzes.forEach(value => {
+          const input = addQuiz();
+          if (typeof value === 'string' && (value === '' || (Number.isFinite(Number(value)) && Number(value) >= 0 && Number(value) <= 5))) input.value = value;
+        });
+      }
+      assessmentInputs.forEach(input => {
         const value = saved[input.dataset.gradeScore];
-        if (typeof value === 'string' && (value === '' || (Number.isFinite(Number(value)) && Number(value) >= 0 && Number(value) <= 100))) input.value = value;
+        if (typeof value === 'string' && (value === '' || (Number.isFinite(Number(value)) && Number(value) >= 0 && Number(value) <= Number(input.max)))) input.value = value;
       });
       transfer.checked = saved.transfer === true;
     }
@@ -40,7 +79,7 @@ function initializeMonetaryCalculator() {
   function save() {
     if (!storageAvailable) return;
     try {
-      localStorage.setItem(storageKey, JSON.stringify({...Object.fromEntries(inputs.map(input => [input.dataset.gradeScore, input.value])), transfer:transfer.checked}));
+      localStorage.setItem(storageKey, JSON.stringify({quizzes:quizInputs().map(input => input.value), ...Object.fromEntries(assessmentInputs.map(input => [input.dataset.gradeScore, input.value])), transfer:transfer.checked}));
     } catch { storageAvailable = false; }
   }
   function update() {
@@ -48,32 +87,37 @@ function initializeMonetaryCalculator() {
     midterm.disabled = transfer.checked;
     root.querySelector('[data-project-weight]').textContent = transfer.checked ? '60%' : '30%';
     root.querySelector('[data-grade-label]').textContent = 'Current grade';
-    const active = inputs.filter(input => !input.disabled);
+    removeQuiz.disabled = quizInputs().length <= 1;
+    storageNote.textContent = storageAvailable ? 'Saved in this browser.' : 'Browser storage is unavailable; entries will not be saved.';
+    const active = allInputs().filter(input => !input.disabled);
     if (active.some(input => !input.validity.valid)) {
       result.textContent = '—';
-      note.textContent = 'Enter a percentage between 0 and 100 for each graded category.';
+      note.textContent = 'Check the points earned against each item’s possible points.';
       return;
     }
-    const scores = Object.fromEntries(inputs.map(input => [input.dataset.gradeScore, input.disabled || input.value.trim() === '' ? null : input.valueAsNumber]));
+    const value = input => input.disabled || input.value.trim() === '' ? null : input.valueAsNumber;
+    const scores = {quizzes:quizInputs().map(value), ...Object.fromEntries(assessmentInputs.map(input => [input.dataset.gradeScore, value(input)]))};
     const answer = calculateMonetaryGrade(scores, transfer.checked);
     if (!answer) {
       result.textContent = '—';
-      note.textContent = 'Enter at least one graded category.';
+      note.textContent = 'Enter at least one graded score.';
     } else {
-      // Truncate display only. Letter cutoffs always use the full result.
-      const display = (Math.floor(answer.grade * 100) / 100).toFixed(2);
-      result.textContent = display + '% (' + answer.letter + ')';
-      root.querySelector('[data-grade-label]').textContent = answer.weight === 100 ? 'Estimated final grade' : 'Current grade';
-      note.textContent = answer.weight === 100 ? 'All weighted categories included.' : 'Based on graded categories representing ' + answer.weight + '% of the course. Remaining categories are excluded.';
+      result.textContent = answer.grade.toFixed(2) + '% (' + answer.letter + ')';
+      const complete = Math.abs(answer.weight - 100) < 1e-8;
+      root.querySelector('[data-grade-label]').textContent = complete ? 'Estimated final grade' : 'Current grade';
+      note.textContent = complete ? 'All weighted work included.' : 'Based on graded work representing ' + Number(answer.weight.toFixed(2)) + '% of the course. Blank scores are excluded.';
     }
-    storageNote.textContent = storageAvailable ? 'Saved in this browser.' : 'Browser storage is unavailable; entries will not be saved.';
   }
   root.addEventListener('input', () => {save(); update();});
   root.addEventListener('change', () => {save(); update();});
+  root.querySelector('[data-add-quiz]').addEventListener('click', () => {addQuiz().focus(); save(); update();});
+  removeQuiz.addEventListener('click', () => {
+    if (quizInputs().length > 1) {quizFields.lastElementChild.remove(); save(); update();}
+  });
   root.querySelector('[data-grade-reset]').addEventListener('click', () => {
-    inputs.forEach(input => {input.value = '';});
+    allInputs().forEach(input => {input.value = '';});
     transfer.checked = false;
-    try {localStorage.removeItem(storageKey);} catch {storageAvailable = false;}
+    save();
     update();
   });
   update();

@@ -244,7 +244,7 @@
 <label class="grade-field" for="grade-prof"><span>Professionalism <small>(10%)</small></span><span class="grade-input"><input id="grade-prof" type="number" min="0" step="any" inputmode="decimal" placeholder="—" autocomplete="off" data-grade-score><span class="grade-denom">/ 10</span></span></label>
 <label class="grade-field" for="grade-midterm-one"><span>Midterm 1 <small>(20%)</small></span><span class="grade-input"><input id="grade-midterm-one" type="number" min="0" step="any" inputmode="decimal" placeholder="—" autocomplete="off" data-grade-score><span class="grade-denom">/ 42</span></span></label>
 <label class="grade-field" for="grade-midterm-two"><span>Midterm 2 <small>(25%)</small></span><span class="grade-input"><input id="grade-midterm-two" type="number" min="0" step="any" inputmode="decimal" placeholder="—" autocomplete="off" data-grade-score><span class="grade-denom">/ 56</span></span></label>
-<div class="grade-field"><label for="grade-final">Final exam <small>(<span data-final-weight>35%</span>)</small></label><div class="grade-input grade-final-input"><input id="grade-final" type="number" min="0" step="any" inputmode="decimal" placeholder="—" autocomplete="off" data-grade-score><span class="grade-denom">/ 100</span></div></div>
+<div class="grade-field"><label for="grade-final">Final exam <small>(<span data-final-weight>35%</span>)</small></label><div class="grade-input grade-final-input"><input id="grade-final" type="number" min="0" step="any" inputmode="decimal" placeholder="—" autocomplete="off" data-grade-score><span class="grade-denom">/ 71</span></div></div>
 </div>
 <details class="grade-exceptions"><summary>Approved midterm weight transfers</summary><label><input type="checkbox" data-transfer-one> Transfer Midterm 1 weight to final</label><label><input type="checkbox" data-transfer-two> Transfer Midterm 2 weight to final</label></details></fieldset>
 <fieldset><legend>Extra credit</legend><div class="grade-extras">
@@ -287,7 +287,7 @@
 <script>
 function calculateGrade(scores, extraScores, transfer1=false, transfer2=false) {
   const weights=[...Array(9).fill(10/9),10,transfer1?0:20,transfer2?0:25,35+(transfer1?20:0)+(transfer2?25:0)];
-  const maxima=[...Array(9).fill(100),10,42,56,100];
+  const maxima=[...Array(9).fill(100),10,42,56,71];
   let earned=0,weight=0;
   for(let i=0;i<weights.length;i++){
     if(!weights[i]||scores[i]===null)continue;

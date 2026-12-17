@@ -32,6 +32,13 @@
 .grade-content legend{font-size:.9rem;font-weight:600;padding-right:8px}
 .grade-content small,.grade-help{color:var(--muted);font-size:.78rem;font-weight:400}
 .grade-help{margin:3px 0 8px;line-height:1.4}
+.grade-homework-tools{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;margin:5px 0 8px}
+.grade-homework-tools .grade-help{margin:0}
+.grade-copy{display:inline-flex;align-items:center;gap:5px;border:0;border-radius:4px;background:transparent;color:var(--link-orange);padding:5px 7px;font:inherit;font-size:.78rem;line-height:1.4;cursor:pointer}
+.grade-copy[hidden]{display:none}
+.grade-copy:hover{background:rgba(176,75,17,.07)}
+.grade-copy:focus-visible{outline:2px solid var(--link-orange);outline-offset:2px}
+.grade-copy svg{flex-shrink:0}
 .grade-homework,.grade-assessments,.grade-extras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 14px}
 .grade-assessments{grid-template-columns:repeat(4,minmax(0,1fr))}
 .grade-field{display:flex;flex-direction:column;gap:2px;min-width:0;font-size:.82rem;line-height:1.4}
@@ -232,7 +239,7 @@
 <label class="grade-field" for="grade-hw-7"><span>HW 7</span><span class="grade-input"><input id="grade-hw-7" type="number" min="0" step="any" inputmode="decimal" placeholder="—" autocomplete="off" data-grade-score><span class="grade-denom">/ 100</span></span></label>
 <label class="grade-field" for="grade-hw-8"><span>HW 8</span><span class="grade-input"><input id="grade-hw-8" type="number" min="0" step="any" inputmode="decimal" placeholder="—" autocomplete="off" data-grade-score><span class="grade-denom">/ 100</span></span></label>
 <label class="grade-field" for="grade-hw-9"><span>HW 9</span><span class="grade-input"><input id="grade-hw-9" type="number" min="0" step="any" inputmode="decimal" placeholder="—" autocomplete="off" data-grade-score><span class="grade-denom">/ 100</span></span></label></div>
-<p class="grade-help">Homework 10 is ungraded.</p></fieldset>
+<div class="grade-homework-tools"><p class="grade-help">Homework 10 is ungraded.</p><button class="grade-copy" type="button" data-grade-copy hidden title="Copy HW 1’s score to every graded homework"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true" focusable="false"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M3.5 10.5H3A1.5 1.5 0 0 1 1.5 9V3A1.5 1.5 0 0 1 3 1.5h6A1.5 1.5 0 0 1 10.5 3v.5"/></svg><span data-grade-copy-label>Copy HW 1 to all</span></button><span class="visually-hidden" role="status" data-grade-copy-status></span></div></fieldset>
 <fieldset><legend>Assessments</legend><div class="grade-assessments">
 <label class="grade-field" for="grade-prof"><span>Professionalism <small>(10%)</small></span><span class="grade-input"><input id="grade-prof" type="number" min="0" step="any" inputmode="decimal" placeholder="—" autocomplete="off" data-grade-score><span class="grade-denom">/ 10</span></span></label>
 <label class="grade-field" for="grade-midterm-one"><span>Midterm 1 <small>(20%)</small></span><span class="grade-input"><input id="grade-midterm-one" type="number" min="0" step="any" inputmode="decimal" placeholder="—" autocomplete="off" data-grade-score><span class="grade-denom">/ 42</span></span></label>
@@ -298,8 +305,13 @@ function initGradeCalculator(){
   const root=document.getElementById("macro-grade-calculator");
   if(!root)return;
   const scores=[...root.querySelectorAll("[data-grade-score]")],extras=[...root.querySelectorAll("[data-grade-extra]")],t1=root.querySelector("[data-transfer-one]"),t2=root.querySelector("[data-transfer-two]"),result=root.querySelector("[data-grade-result]"),note=root.querySelector("[data-grade-note]");
+  const homework=[...root.querySelectorAll(".grade-homework input")],copy=root.querySelector("[data-grade-copy]"),copyLabel=root.querySelector("[data-grade-copy-label]"),copyStatus=root.querySelector("[data-grade-copy-status]");
+  const canCopy=()=>homework[0].value.trim()!==""&&homework[0].validity.valid&&Number.isFinite(homework[0].valueAsNumber);
   const number=x=>x.disabled||x.value.trim()===""?null:x.valueAsNumber;
   function update(){
+    copy.hidden=!canCopy();
+    copyLabel.textContent="Copy HW 1 to all";
+    copyStatus.textContent="";
     scores[10].disabled=t1.checked;scores[11].disabled=t2.checked;
     root.querySelector("[data-final-weight]").textContent=35+(t1.checked?20:0)+(t2.checked?25:0)+"%";
     const inputs=[...scores.filter(x=>!x.disabled),...extras];
@@ -310,6 +322,14 @@ function initGradeCalculator(){
     result.textContent=(Math.round(answer.grade*100+1e-8)/100).toFixed(2)+"% ("+answer.letter+")";
     note.textContent=(Math.abs(answer.weight-100)<1e-8?"Estimated final grade":"Current grade")+" · Extra credit: +"+Number(answer.extra.toFixed(4))+" pp";
   }
+  copy.addEventListener("click",()=>{
+    if(!canCopy())return;
+    const value=homework[0].value;
+    homework.slice(1).forEach(input=>input.value=value);
+    update();
+    copyLabel.textContent="Copied to all";
+    copyStatus.textContent="Copied "+value+" out of 100 to all nine graded homework scores.";
+  });
   root.addEventListener("input",update);
   root.addEventListener("change",update);
   root.querySelector("[data-grade-reset]").addEventListener("click",()=>{[...scores,...extras].forEach(x=>x.value="");t1.checked=false;t2.checked=false;update();});

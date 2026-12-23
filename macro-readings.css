@@ -1,6 +1,7 @@
 .macro-page .course-resources{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) max-content;column-gap:20px}
 .macro-page .course-toolbar,.macro-page .no-results{grid-column:1/-1}
 .macro-page .course-resources .course-heading,.macro-page .course-resources .topic{grid-column:1/-1;display:grid;grid-template-columns:subgrid}
+.macro-page .course-resources .topic[hidden]{display:none}
 .macro-page .macro-topic-heading h2{grid-column:1}
 .macro-page .macro-readings-heading{grid-column:2;font-size:.875rem;text-transform:uppercase;letter-spacing:.08em;font-weight:650;color:#505860}
 .macro-page .macro-topic-heading .resource-count{grid-column:3;justify-self:end;white-space:nowrap}

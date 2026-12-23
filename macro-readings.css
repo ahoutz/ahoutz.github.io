@@ -7,6 +7,7 @@
 .macro-page .course-resources .topic h3{grid-column:1;grid-row:1}
 .macro-page .course-resources .topic .item-tools{display:contents}
 .macro-page .course-resources .topic .item-tools>.document-link{grid-column:3;grid-row:1}
+.macro-page .course-resources .topic .item-tools>.slides-link{grid-row:2}
 .macro-page .course-resources .topic .item-tools>.disclosure{grid-column:1;grid-row:2;justify-self:start}
 .macro-page .course-resources .topic .detail-panel{grid-column:1/-1;grid-row:3}
 .macro-page .topic-readings{grid-column:2;grid-row:1;min-width:0;font-size:.9rem;line-height:1.6}
@@ -21,8 +22,9 @@
  .macro-page .course-resources .topic{grid-template-columns:max-content max-content minmax(0,1fr);column-gap:20px}
  .macro-page .course-resources .topic h3{grid-column:1/-1;grid-row:1}
  .macro-page .course-resources .topic .item-tools>.document-link{grid-column:1;grid-row:2;align-self:start}
+ .macro-page .course-resources .topic .item-tools>.slides-link{grid-row:3}
  .macro-page .course-resources .topic .item-tools>.disclosure{grid-column:2;grid-row:2;align-self:start}
- .macro-page .course-resources .topic .detail-panel{grid-column:1/-1;grid-row:3}
+ .macro-page .course-resources .topic .detail-panel{grid-column:1/-1;grid-row:4}
  .macro-page .topic-readings{grid-column:3;grid-row:2;align-self:start}
  .macro-page .readings-disclosure>summary{display:flex;align-items:center;gap:8px;min-height:44px;width:fit-content;list-style:none;color:var(--link-orange);font-size:.9rem;font-weight:400;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
  .macro-page .readings-disclosure>summary::-webkit-details-marker{display:none}
